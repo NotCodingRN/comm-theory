@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CIE 337 – AM Communication System – Progress Report</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm 18mm; }
+  :root { --ink: #1d1d1f; --muted: #555; --rule: #9a9a9a; --head: #e6e6e6; --tx: #1f4e79; --ok: #1e7b34; --next: #9c5b00; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Arial, "Liberation Sans", FreeSans, Helvetica, "DejaVu Sans", sans-serif;
+         color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1 { text-align: center; font-size: 22pt; margin: 6mm 0 7mm; }
+  h2 { font-size: 15pt; margin: 7mm 0 2.5mm; }
+  h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+  h4 { font-size: 10.8pt; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 2.5mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 4mm; font-size: 9.6pt; }
+  th, td { border: 1px solid var(--rule); padding: 1.6mm 2.4mm; text-align: left; vertical-align: top; }
+  th { background: var(--head); font-weight: bold; }
+  td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; }
+  .team td, .team th { padding: 2.6mm 3mm; }
+  .project-title { font-weight: bold; font-size: 11.5pt; }
+  figure { margin: 3mm 0 4mm; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 1.5mm; }
+  .w100 img { width: 100%; } .w90 img { width: 90%; } .w80 img { width: 80%; } .w75 img { width: 75%; } .w65 img { width: 65%; } .w60 img { width: 60%; } .w45 img { width: 45%; }
+  .eq { text-align: center; margin: 2.5mm 0 3.5mm; font-family: "DejaVu Serif", "FreeSerif", serif; font-size: 11pt; }
+  .eq i, .m { font-family: "DejaVu Serif", "FreeSerif", serif; font-style: italic; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 1mm; }
+  .frac > span:first-child { border-bottom: 1px solid var(--ink); padding: 0 1mm; }
+  .frac > span:last-child { padding: 0 1mm; }
+  .badge { display: inline-block; font-size: 8.5pt; font-weight: bold; padding: 0.4mm 2mm; border-radius: 2mm; color: #fff; }
+  .done { background: var(--ok); } .next { background: var(--next); } .open { background: #7a7a7a; }
+  .callout { border-left: 3px solid var(--tx); background: #f2f6fa; padding: 2.5mm 3.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .callout.warn { border-left-color: var(--next); background: #fbf4ea; }
+  .keep { break-inside: avoid; }
+  .pb { break-before: page; }
+  a { color: var(--tx); text-decoration: none; }
+  .links td:first-child { width: 28%; font-weight: bold; }
+  .small { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>CIE 337 – Communication Theory</h1>
+<h2>AM Transmitter and Receiver — Phase 2 Progress Report</h2>
+
+<h3>Team Members</h3>
+<table class="team">
+  <tr><th style="width:62%">Student Name</th><th>Student ID</th></tr>
+  <tr><td>Zeina Mohamed</td><td>202300450</td></tr>
+  <tr><td>Alaa Mohamed</td><td>202300746</td></tr>
+</table>
+
+<h3>Project Title</h3>
+<p class="project-title">Design and Hardware Implementation of an Amplitude Modulation (AM) Communication System with Noise Analysis</p>
+
+<h3>1. Progress Summary</h3>
+<p>Since Phase 1 we have completed the <b>system-level design</b>, a <b>full end-to-end simulation</b> of the transmitter, noisy channel and receiver at the real carrier frequency, the <b>noise analysis</b>, and <b>preliminary component values</b> for every hardware block. Above the detection threshold, the simulation agrees with the theoretical noise performance of AM to within about 0.3 dB.</p>
+<table>
+  <tr><th>Task</th><th style="width:22%">Status</th></tr>
+  <tr><td>System parameters chosen (carrier frequency, bandwidth, modulation index)</td><td><span class="badge done">DONE</span></td></tr>
+  <tr><td>End-to-end simulation: modulator → AWGN channel → tuned circuit → envelope detector</td><td><span class="badge done">DONE</span></td></tr>
+  <tr><td>Envelope detector RC design, verified with a diode + RC circuit model</td><td><span class="badge done">DONE</span></td></tr>
+  <tr><td>Noise analysis: output SNR vs. channel SNR, theory vs. simulation, threshold effect</td><td><span class="badge done">DONE</span></td></tr>
+  <tr><td>Preliminary component values for all hardware blocks</td><td><span class="badge done">DONE</span></td></tr>
+  <tr><td>Interactive Colab notebook with all simulations and audio demo</td><td><span class="badge done">DONE</span></td></tr>
+  <tr><td>Final choice of modulator circuit (Section 6)</td><td><span class="badge open">OPEN</span></td></tr>
+  <tr><td>Circuit-level simulation (LTspice / Multisim)</td><td><span class="badge next">NEXT</span></td></tr>
+  <tr><td>Component purchase, breadboarding and hardware measurements</td><td><span class="badge next">NEXT</span></td></tr>
+</table>
+
+<h3 class="pb">2. System Design</h3>
+<figure class="w100 keep">
+  <img src="../figures/fig0_block_diagram.png" alt="Block diagram">
+  <figcaption>Figure 1 – System block diagram with the preliminary component values.</figcaption>
+</figure>
+
+<table class="keep">
+  <tr><th style="width:24%">Parameter</th><th style="width:20%">Value</th><th>Reason</th></tr>
+  <tr><td>Carrier frequency <span class="m">f<sub>c</sub></span></td><td>≈ 1 MHz</td><td>Inside the AM broadcast band (530–1700 kHz), so a commercial AM radio can test our transmitter independently of our own receiver.</td></tr>
+  <tr><td>Message bandwidth <span class="m">W</span></td><td>5 kHz</td><td>AM-broadcast audio quality; transmission bandwidth <span class="m">B<sub>T</sub></span> = 2<span class="m">W</span> = 10 kHz.</td></tr>
+  <tr><td>Modulation index <span class="m">μ</span></td><td>0.5 nominal, ≤ 0.8</td><td>Must stay below 1, otherwise the envelope detector distorts the message (Section 3.2).</td></tr>
+</table>
+
+<h4>Key equations</h4>
+<p>AM signal, with the message normalized so that max|<span class="m">m</span>(<span class="m">t</span>)| = 1:</p>
+<div class="eq"><i>s</i>(<i>t</i>) = <i>A</i><sub>c</sub> [ 1 + <i>μ</i> <i>m</i>(<i>t</i>) ] cos(2π<i>f</i><sub>c</sub><i>t</i>)</div>
+<p>Power efficiency (fraction of the transmitted power carried by the sidebands) for a tone:</p>
+<div class="eq"><i>η</i> = <span class="frac"><span><i>μ</i><sup>2</sup></span><span>2 + <i>μ</i><sup>2</sup></span></span> &nbsp;→&nbsp; 11.1 % at <i>μ</i> = 0.5, &nbsp;24.2 % at <i>μ</i> = 0.8, &nbsp;33.3 % maximum at <i>μ</i> = 1</div>
+<p>Envelope detector time constant:</p>
+<div class="eq"><span class="frac"><span>1</span><span><i>f</i><sub>c</sub></span></span> ≪ <i>RC</i> ≪ <span class="frac"><span>1</span><span><i>W</i></span></span>, &nbsp;&nbsp; no diagonal clipping if &nbsp; <i>RC</i> ≤ <span class="frac"><span>√(1 − <i>μ</i><sup>2</sup>)</span><span>2π<i>Wμ</i></span></span></div>
+<p>Noise performance of AM with an envelope detector, above threshold (Haykin):</p>
+<div class="eq">SNR<sub>C</sub> = <span class="frac"><span><i>P</i><sub>AM</sub></span><span><i>N</i><sub>0</sub><i>W</i></span></span>, &nbsp;&nbsp;&nbsp; <span class="frac"><span>SNR<sub>O</sub></span><span>SNR<sub>C</sub></span></span> = <span class="frac"><span><i>μ</i><sup>2</sup><i>P</i><sub>m</sub></span><span>1 + <i>μ</i><sup>2</sup><i>P</i><sub>m</sub></span></span> &nbsp;=&nbsp; <span class="frac"><span><i>μ</i><sup>2</sup></span><span>2 + <i>μ</i><sup>2</sup></span></span> &nbsp;(tone, <i>P</i><sub>m</sub> = ½) &nbsp;≤ ⅓</div>
+
+<h3 class="pb">3. Simulation Results</h3>
+<p>All simulations are written in Python (NumPy/SciPy) and run at the real carrier frequency (1 MHz, sampled at 8 MHz). The same code is available as an interactive Google Colab notebook (Section 8).</p>
+
+<h4>3.1 The AM signal in time and frequency</h4>
+<figure class="w80">
+  <img src="../figures/fig1_am_signal.png" alt="AM signal">
+  <figcaption>Figure 2 – 1 kHz tone, <i>μ</i> = 0.5. (a) message, (b) AM signal and its envelope, (c) spectrum around <i>f</i><sub>c</sub>.</figcaption>
+</figure>
+<p>The envelope follows 1 + <i>μ m</i>(<i>t</i>). The spectrum contains the carrier (amplitude <i>A</i><sub>c</sub> = 1) and two sidebands at <i>f</i><sub>c</sub> ± <i>f</i><sub>m</sub> with amplitude <i>μA</i><sub>c</sub>/2 = 0.25, exactly as predicted. Only 11.1 % of the power is in the sidebands. This is the main weakness of conventional AM.</p>
+
+<h4 class="pb">3.2 Effect of the modulation index</h4>
+<figure class="w80">
+  <img src="../figures/fig2_modulation_index.png" alt="Modulation index">
+  <figcaption>Figure 3 – Envelope-detector output for under-modulation, 100 % modulation and over-modulation.</figcaption>
+</figure>
+<table class="keep">
+  <tr><th>Modulation index <i>μ</i></th><th class="num">THD of recovered tone</th></tr>
+  <tr><td>0.5 (under-modulation)</td><td class="num">0.0 %</td></tr>
+  <tr><td>1.0 (100 % modulation)</td><td class="num">0.0 %</td></tr>
+  <tr><td>1.5 (over-modulation)</td><td class="num"><b>28.3 %</b></td></tr>
+</table>
+<p>For <i>μ</i> &gt; 1 the envelope folds through zero and the detector outputs |1 + <i>μ m</i>(<i>t</i>)| instead of 1 + <i>μ m</i>(<i>t</i>), producing heavy distortion. We therefore limit the transmitter to <i>μ</i> ≤ 0.8.</p>
+
+<h4 class="pb">3.3 Envelope detector design (choice of R and C)</h4>
+<p>We simulate the actual diode + RC circuit (40 MHz sampling, capacitor charges to the peak and discharges through <i>R</i>) at the worst case: highest audio frequency <i>f</i><sub>m</sub> = 5 kHz and <i>μ</i> = 0.8. Theory gives the window 1 µs ≪ <i>RC</i> ≤ 23.9 µs.</p>
+<figure class="w65">
+  <img src="../figures/fig3_envelope_detector_rc.png" alt="RC cases">
+  <figcaption>Figure 4 – Detector output for <i>RC</i> too small (ripple), the chosen value, and too large (diagonal clipping).</figcaption>
+</figure>
+<figure class="w65 keep">
+  <img src="../figures/fig4_rc_sweep.png" alt="RC sweep">
+  <figcaption>Figure 5 – RMS error between detector output and true envelope versus <i>RC</i>.</figcaption>
+</figure>
+<div class="callout"><b>Chosen: R = 4.7 kΩ, C = 3.3 nF → RC = 15.5 µs</b>, inside the theoretical window. The error curve has its minimum at about 26 µs, but that is beyond the clipping limit, so we stay on the safe side. The remaining error at 15.5 µs is ripple at 1 MHz, which the audio stage removes. Diagonal clipping, by contrast, is distortion inside the audio band.</div>
+
+<h4 class="pb">3.4 Noise analysis</h4>
+<p>White Gaussian noise with power spectral density <i>N</i><sub>0</sub>/2 is added in the channel. The receiver band-pass filters <i>f</i><sub>c</sub> ± <i>W</i> (the tuned circuit), detects the envelope, low-pass filters to <i>W</i> and removes the DC. SNR<sub>O</sub> is measured by least-squares fitting the known message to the output; everything else (noise and distortion) counts as noise. Each point averages 10 independent 40 ms runs.</p>
+<figure class="w80">
+  <img src="../figures/fig5_snr_vs_cnr.png" alt="SNR curves">
+  <figcaption>Figure 6 – Output SNR vs. channel SNR: theory (lines), envelope detector (●), coherent detector (□).</figcaption>
+</figure>
+<table class="keep">
+  <tr><th class="num">SNR<sub>C</sub></th><th class="num"><i>μ</i> = 0.3<br>sim / theory</th><th class="num"><i>μ</i> = 0.5<br>sim / theory</th><th class="num"><i>μ</i> = 1.0<br>sim / theory</th></tr>
+  <tr><td class="num">30 dB</td><td class="num">16.2 / 16.3 dB</td><td class="num">20.4 / 20.5 dB</td><td class="num">25.5 / 25.2 dB</td></tr>
+  <tr><td class="num">20 dB</td><td class="num">6.4 / 6.3 dB</td><td class="num">10.5 / 10.5 dB</td><td class="num">15.4 / 15.2 dB</td></tr>
+  <tr><td class="num">10 dB</td><td class="num">−4.0 / −3.7 dB</td><td class="num">0.3 / 0.5 dB</td><td class="num">4.9 / 5.2 dB</td></tr>
+  <tr><td class="num">0 dB</td><td class="num">−15.5 / −13.7 dB</td><td class="num">−12.1 / −9.5 dB</td><td class="num">−8.7 / −4.8 dB</td></tr>
+  <tr><td class="num">−6 dB</td><td class="num">−29.6 / −19.7 dB</td><td class="num">−23.4 / −15.5 dB</td><td class="num">−20.3 / −10.8 dB</td></tr>
+</table>
+<div class="keep">
+<p><b>Observations</b></p>
+<ol>
+  <li><b>Above threshold (SNR<sub>C</sub> ≳ 10 dB) simulation and theory agree within about 0.3 dB</b>, which validates the model and the figure of merit <i>μ</i><sup>2</sup>/(2 + <i>μ</i><sup>2</sup>).</li>
+  <li><b>AM pays for its carrier:</b> even at <i>μ</i> = 1 it is 4.8 dB worse than baseband / DSB-SC, and 9.5 dB worse at our nominal <i>μ</i> = 0.5.</li>
+  <li><b>Threshold effect:</b> below roughly 5–8 dB the envelope detector falls far below theory (8–15 dB worse at −6 dB). The coherent detector has the same figure of merit but no threshold. The threshold appears earlier for larger <i>μ</i> because less of the power is left in the carrier.</li>
+</ol>
+</div>
+<figure class="w75">
+  <img src="../figures/fig6_noisy_outputs.png" alt="Noisy outputs">
+  <figcaption>Figure 7 – Recovered tone at SNR<sub>C</sub> = 30, 15 and 5 dB (<i>μ</i> = 0.5).</figcaption>
+</figure>
+
+<h4>3.5 Audio demonstration</h4>
+<p>A test melody (or any recorded <code>.wav</code> file) is passed through the complete system at SNR<sub>C</sub> = 40, 20, 10 and 3 dB, so the effect of noise can be heard. Here we use the equivalent complex-baseband model |<i>A</i><sub>c</sub>[1 + <i>μ m</i>(<i>t</i>)] + <i>n</i><sub>I</sub> + <i>j n</i><sub>Q</sub>|, which is mathematically identical to the passband simulation but much faster. Measured SNR<sub>O</sub> matches theory within 0.2 dB above threshold. For real audio the normalized message power is only <i>P</i><sub>m</sub> ≈ 0.13 (a tone has 0.5), so the AM power efficiency is even lower in practice.</p>
+
+<h3>4. Preliminary Hardware Design</h3>
+<p>Values computed from the formulas above. They are starting points for the breadboard and will be adjusted after measurement. The receiver's tuned circuit must pass both sidebands (Figure 8), which limits its quality factor to <i>Q</i> ≤ <i>f</i><sub>c</sub>/2<i>W</i> ≈ 100.</p>
+<figure class="w60 keep">
+  <img src="../figures/fig7_tuned_circuit.png" alt="Tuned circuit">
+  <figcaption>Figure 8 – Tuned-circuit response for different <i>Q</i>: high <i>Q</i> attenuates the sidebands.</figcaption>
+</figure>
+<table class="keep">
+  <tr><th style="width:20%">Block</th><th style="width:38%">Item</th><th>Value</th></tr>
+  <tr><td rowspan="2">Carrier oscillator</td><td>Colpitts <i>L</i>, <i>C</i><sub>1</sub>, <i>C</i><sub>2</sub></td><td>100 µH, 470 pF, 470 pF</td></tr>
+  <tr><td><i>f</i><sub>0</sub> = 1 / (2π√(<i>L C</i><sub>eq</sub>)), <i>C</i><sub>eq</sub> = 235 pF</td><td><b>1.038 MHz</b></td></tr>
+  <tr><td rowspan="3">Receiver tuned circuit</td><td><i>L</i> (ferrite-rod loop antenna)</td><td>330 µH</td></tr>
+  <tr><td><i>C</i> at <i>f</i><sub>0</sub> / range with 20–365 pF variable capacitor</td><td>71 pF / 459 kHz – 1.96 MHz</td></tr>
+  <tr><td>Maximum <i>Q</i> (band edges ±5 kHz lose ≤ 3 dB) = <i>f</i><sub>c</sub>/2<i>W</i></td><td>≈ 100</td></tr>
+  <tr><td rowspan="4">Envelope detector</td><td>Diode</td><td>Germanium 1N34A/1N60 or Schottky BAT43 (low forward voltage ≈ 0.2–0.3 V)</td></tr>
+  <tr><td><i>R</i>, <i>C</i></td><td>4.7 kΩ, 3.3 nF → <i>RC</i> = 15.5 µs ✓</td></tr>
+  <tr><td><i>R</i><sub>ac</sub>/<i>R</i><sub>dc</sub> (must be ≥ <i>μ</i> to avoid negative-peak clipping)</td><td>0.88 ≥ 0.8 ✓ (100 kΩ volume pot, LM386 input 50 kΩ)</td></tr>
+  <tr><td>Coupling capacitor</td><td>0.1 µF → 48 Hz high-pass corner</td></tr>
+  <tr><td>Audio amplifier</td><td>LM386</td><td>Gain 20 (default) to 200 (10 µF between pins 1–8); 250 µF output capacitor → 80 Hz; Zobel 10 Ω + 47 nF</td></tr>
+  <tr><td>Antenna</td><td>Wavelength at 1 MHz</td><td>289 m (λ/4 = 72 m) → any lab antenna is electrically short; range of a few metres</td></tr>
+</table>
+
+
+
+<div class="callout warn keep"><b>Two design problems found by the calculations</b>
+<ol style="margin-top:1.5mm">
+  <li><b>Detector loading destroys the tuned circuit's selectivity.</b> A diode detector has an input resistance of about <i>R</i>/2 ≈ 2.35 kΩ. Across the 330 µH tank (<i>X</i><sub>L</sub> ≈ 2.15 kΩ at 1 MHz) this gives <i>Q</i> ≈ 1, i.e. no selectivity. → We add a <b>JFET source follower / BJT RF amplifier</b> between the tank and the detector. It also raises the signal well above the diode's forward voltage.</li>
+  <li><b>AC load vs. DC load.</b> With a 10 kΩ volume control, <i>R</i><sub>ac</sub>/<i>R</i><sub>dc</sub> ≈ 0.5, so any <i>μ</i> &gt; 0.5 would clip the negative peaks. → A <b>100 kΩ</b> potentiometer gives 0.88.</li>
+</ol>
+</div>
+
+
+
+<h3>5. Hardware Test Plan (noise measurement)</h3>
+<ol>
+  <li>Use a <b>wired channel</b> (coaxial cable + attenuator) for repeatable measurements; the antenna link is used for the final demonstration.</li>
+  <li>Inject noise from a function generator's noise output through a resistive summing network. Set SNR<sub>C</sub> by measuring the RMS voltage of the signal and of the noise alone on the oscilloscope.</li>
+  <li>Measure SNR<sub>O</sub> at the detector output: the power with the tone on (S + N) and with modulation off (N), then SNR<sub>O</sub> = (S + N)/N − 1. Compare with Figure 6.</li>
+  <li>Measure <i>μ</i> from the oscilloscope as (<i>V</i><sub>max</sub> − <i>V</i><sub>min</sub>) / (<i>V</i><sub>max</sub> + <i>V</i><sub>min</sub>), and check the sidebands with the oscilloscope's FFT.</li>
+</ol>
+
+<h3>6. Open Decision: Modulator Circuit</h3>
+<table class="keep">
+  <tr><th style="width:30%">Option</th><th>Advantages</th><th>Disadvantages</th></tr>
+  <tr><td>BJT collector/base modulator with tuned collector tank</td><td>Classic textbook circuit, cheap components</td><td>Linearity depends on biasing; needs tuning</td></tr>
+  <tr><td>MC1496 balanced modulator (datasheet AM circuit)</td><td>Clean AM, <i>μ</i> adjustable with a potentiometer, works well above 1 MHz</td><td>More components; IC availability</td></tr>
+  <tr><td>AD633 analog multiplier</td><td>Simplest wiring</td><td>~1 MHz bandwidth would force <i>f</i><sub>c</sub> down to ~500 kHz</td></tr>
+</table>
+<p>During prototyping, the lab function generator can provide the carrier (or a complete AM signal) to test the receiver before our own transmitter is finished.</p>
+
+<h3>7. Next Steps</h3>
+<ol>
+  <li>Fix the modulator circuit and simulate the circuits in LTspice (oscillator start-up, modulator, detector with a real diode model).</li>
+  <li>Buy components: variable capacitor, ferrite rod, Ge/Schottky diodes, LM386, MC1496 or transistors.</li>
+  <li>Build and test the receiver first, using the function generator as the AM source and a commercial AM radio as a reference.</li>
+  <li>Build the transmitter, measure <i>μ</i> and the spectrum, then link transmitter to receiver.</li>
+  <li>Perform the hardware noise measurement (Section 5) and compare with the simulation.</li>
+</ol>
+
+<div class="keep">
+<h3>8. Resources</h3>
+<table class="links">
+  <tr><td>Interactive Colab notebook</td><td><a href="https://colab.research.google.com/github/NotCodingRN/comm-theory/blob/ccr-6da129e0-mdqps1/notebooks/AM_System_Colab.ipynb">colab.research.google.com/github/NotCodingRN/comm-theory/…/AM_System_Colab.ipynb</a><br><span class="small">All simulations, audio playback and sliders for <i>μ</i> and SNR. Runtime → Run all (~1–2 min).</span></td></tr>
+  <tr><td>Source code repository</td><td><a href="https://github.com/NotCodingRN/comm-theory">github.com/NotCodingRN/comm-theory</a></td></tr>
+  <tr><td>Reference</td><td>S. Haykin, M. Moher, <i>Communication Systems</i>, Wiley – noise in CW modulation systems.</td></tr>
+</table>
+</div>
+
+</body>
+</html>

@@ -7,6 +7,8 @@
 | Zeina Mohamed | 202300450  |
 | Alaa Mohamed  | 202300746  |
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NotCodingRN/comm-theory/blob/ccr-6da129e0-mdqps1/notebooks/AM_System_Colab.ipynb) &nbsp; **PDF version:** [report/CIE337_Phase2_Progress_Report.pdf](report/CIE337_Phase2_Progress_Report.pdf)
+
 ---
 
 ## 1. Summary of progress
@@ -15,6 +17,7 @@
 |------|--------|
 | System-level parameters chosen (carrier, bandwidth, modulation index) | ✅ done |
 | End-to-end simulation (transmitter → noisy channel → receiver), Python | ✅ done |
+| Interactive Colab notebook (all simulations + audio + sliders) | ✅ done |
 | Envelope-detector RC design, validated by simulation | ✅ done |
 | Noise analysis: output SNR vs. channel SNR, theory vs. simulation, threshold effect | ✅ done |
 | Preliminary component values for every hardware block | ✅ done |
